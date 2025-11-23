@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Untuk Si Dempul</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --pink-light: #FFE4EC;
+            --pink-medium: #FFB6C1;
+            --pink-dark: #FF69B4;
+            --pink-accent: #FF1493;
+            --text-dark: #555;
+            --text-light: #fff;
+            --gold: #FFD700;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #FFE4EC 0%, #FFB6C1 100%);
+            color: var(--text-dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        header {
+            background: rgba(255, 255, 255, 0.9);
+            box-shadow: 0 2px 15px rgba(0, 0, 0, 0.1);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            padding: 15px 0;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Dancing Script', cursive;
+            font-size: 32px;
+            font-weight: 700;
+            color: var(--pink-accent);
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+
+        .nav-links li {
+            margin-left: 30px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 500;
+            transition: color 0.3s;
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: var(--pink-accent);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--pink-accent);
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding-top: 80px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320"><path fill="%23ffffff" fill-opacity="0.3" d="M0,224L48,213.3C96,203,192,181,288,181.3C384,181,480,203,576,192C672,181,768,139,864,138.7C960,139,1056,181,1152,192C1248,203,1344,181,1392,170.7L1440,160L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path></svg>') no-repeat bottom;
+            background-size: cover;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            z-index: 1;
+        }
+
+        .hero h1 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 5rem;
+            margin-bottom: 20px;
+            color: var(--pink-accent);
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            color: var(--text-dark);
+        }
+
+        .btn {
+            display: inline-block;
+            background: var(--pink-accent);
+            color: var(--text-light);
+            padding: 12px 30px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(255, 20, 147, 0.3);
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+
+        .btn:hover {
+            background: var(--pink-dark);
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(255, 20, 147, 0.4);
+        }
+
+        .section {
+            padding: 100px 0;
+            display: none;
+        }
+
+        .section.active {
+            display: block;
+            animation: fadeIn 1s;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-title h2 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 3.5rem;
+            color: var(--pink-accent);
+            margin-bottom: 15px;
+        }
+
+        .section-title p {
+            max-width: 600px;
+            margin: 0 auto;
+            color: var(--text-dark);
+        }
+
+        .about-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 50px;
+            background: rgba(255, 255, 255, 0.7);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .about-text {
+            flex: 1;
+        }
+
+        .about-text h3 {
+            font-size: 2rem;
+            margin-bottom: 20px;
+            color: var(--pink-accent);
+        }
+
+        .about-image {
+            flex: 1;
+            text-align: center;
+        }
+
+        .about-image .image-placeholder {
+            background: linear-gradient(135deg, var(--pink-medium), var(--pink-dark));
+            height: 400px;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 5rem;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+
+
+        .love-message {
+            background: linear-gradient(135deg, var(--pink-medium), var(--pink-dark));
+            color: white;
+            padding: 60px 0;
+            text-align: center;
+            margin-top: 60px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .love-message h2 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+        }
+
+        .hidden-message {
+            display: none;
+            background: rgba(255, 255, 255, 0.9);
+            padding: 30px;
+            border-radius: 15px;
+            margin-top: 30px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .hidden-message.active {
+            display: block;
+            animation: fadeIn 1s;
+        }
+
+        .dating-proposal {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            text-align: center;
+            display: none;
+            z-index: 100;
+            max-width: 300px;
+        }
+
+        .dating-proposal.active {
+            display: block;
+            animation: slideUp 0.5s;
+        }
+
+        .dating-buttons {
+            display: flex;
+            gap: 15px;
+            margin-top: 15px;
+            justify-content: center;
+        }
+
+        .dating-btn {
+            padding: 10px 20px;
+            border-radius: 50px;
+            border: none;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .dating-yes {
+            background: var(--pink-accent);
+            color: white;
+        }
+
+        .dating-yes:hover {
+            background: var(--pink-dark);
+            transform: scale(1.05);
+        }
+
+        .dating-no {
+            background: #e0e0e0;
+            color: var(--text-dark);
+        }
+
+        .dating-no:hover {
+            background: #d0d0d0;
+        }
+        
+        footer {
+            background: rgba(255, 255, 255, 0.9);
+            color: var(--text-dark);
+            padding: 40px 0;
+            text-align: center;
+            margin-top: 60px;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .footer-logo {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2rem;
+            color: var(--pink-accent);
+        }
+
+        .copyright {
+            margin-top: 20px;
+            width: 100%;
+            color: #777;
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .hero h1 {
+                font-size: 3.5rem;
+            }
+
+            .about-content {
+                flex-direction: column;
+            }
+
+            .footer-content {
+                flex-direction: column;
+                gap: 20px;
+            }
+
+            .dating-proposal {
+                left: 20px;
+                right: 20px;
+                bottom: 20px;
+                max-width: none;
+            }
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-15px); }
+            100% { transform: translateY(0px); }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes slideUp {
+            from { transform: translateY(100px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .heart {
+            color: var(--pink-accent);
+            font-size: 2rem;
+            position: absolute;
+            animation: heartAnimation 5s linear forwards;
+            opacity: 0;
+        }
+
+        @keyframes heartAnimation {
+            0% {
+                opacity: 1;
+                transform: translateY(0) rotate(0deg);
+            }
+            100% {
+                opacity: 0;
+                transform: translateY(-100vh) rotate(360deg);
+            }
+        }
+    </style>
+</head>
+<body>
+   
+    <header>
+        <div class="container">
+            <nav class="navbar">
+                <div class="logo">Untuk Dempul</div>
+                <ul class="nav-links">
+                    <li><a href="#" class="nav-link" data-target="home">Home</a></li>
+                    <li><a href="#" class="nav-link" data-target="about">about Kita</a></li>
+                    <li><a href="#" class="nav-link" data-target="love">Untuk dempul</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    
+    <section class="section active" id="home">
+        <div class="hero">
+            <div class="hero-content">
+                <h1>Untuk Kamu, Dempul</h1>
+                <p>Lopyu.</p>
+                <a href="#" class="btn nav-link" data-target="about">about kita</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="about">
+        <div class="container">
+            <div class="section-title">
+                <h2>about kita</h2>
+                <p>Perjalanan indah yang kita lalui bersama di pulau fisherman island</p>
+            </div>
+            <div class="about-content">
+                <div class="about-text">
+                    <h3>Kisah Kita</h3>
+                    <p>Waktu pertama kali kita bertemu di fisherman island,aku melihat si dempul dan dia mengasih ireng ikan</p>
+                    <p>Sejak saat itu, aku mengikuti si dempul kemana pun sehingga menumbuhkan rasa cinta.</p>
+                </div>
+                <div class="about-image">
+                    <div class="image-placeholder">
+                        <i class="fas fa-heart"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+   
+    <section class="section" id="love">
+        <div class="container">
+            <div class="section-title">
+                <h2>Untuk dempul</h2>
+                <p>Pesan khusus dari hatiku untuk dempul</p>
+            </div>
+            <div class="about-content">
+                <div class="about-text">
+                    <h3>Pesan for you</h3>
+                    <p>DEMPUL DEMPUL DEMPUL AVA KOK DEMPUL</p>
+                    <p>Pencet hatinya nanti muncul text rahasia</p>
+                </div>
+                <div class="about-image">
+                    <div class="image-placeholder" id="secret-heart" style="cursor: pointer;">
+                        <i class="fas fa-heart"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="hidden-message" id="hidden-message">
+                <h3>Ahaha kena lagi</h3>
+                <p>Ava Kok Dempul, DEMPUL DEMPUL KINYIS"</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="love-message">
+        <div class="container">
+            <h2>Untuk Selamanya</h2>
+            <p>Aku berjanji akan selalu mencintaimu, menghargaimu, dan membuatmu bahagia setiap hari.</p>
+            <p>Dan kita akan terus mabar roblox sampai talon tobat jadi kikir.</p>
+        </div>
+    </section>
+
+   
+    <div class="dating-proposal" id="dating-proposal">
+        <h3>Mau jadi pacarku?</h3>
+        <p>Aku serius nih, mau ga jadi pacar aku?</p>
+        <div class="dating-buttons">
+            <button class="dating-btn dating-yes" id="yes-btn">Ya, mau!</button>
+            <button class="dating-btn dating-no" id="no-btn">Tidak</button>
+        </div>
+    </div>
+
+    
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">Untuk Dempul</div>
+                <p>Dibuat dengan cinta untuk orang dempul</p>
+            </div>
+            <div class="copyright">
+                &copy; Langit? ampas kok
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('data-target');
+                
+                
+                document.querySelectorAll('.section').forEach(section => {
+                    section.classList.remove('active');
+                });
+                
+                
+                document.getElementById(targetId).classList.add('active');
+                
+                
+                window.scrollTo(0, 0);
+            });
+        });
+
+      
+        document.getElementById('secret-heart').addEventListener('click', function() {
+            document.getElementById('hidden-message').classList.toggle('active');
+        });
+
+        
+        const datingProposal = document.getElementById('dating-proposal');
+        const yesBtn = document.getElementById('yes-btn');
+        const noBtn = document.getElementById('no-btn');
+        
+        
+        window.addEventListener('scroll', function() {
+            if ((window.innerHeight + window.scrollY) >= document.body.offsetHeight - 100) {
+                datingProposal.classList.add('active');
+            }
+        });
+        
+        
+        noBtn.addEventListener('mouseover', function() {
+            const x = Math.random() * (window.innerWidth - 150);
+            const y = Math.random() * (window.innerHeight - 100);
+            
+            this.style.position = 'fixed';
+            this.style.left = `${x}px`;
+            this.style.top = `${y}px`;
+        });
+        
+      
+        yesBtn.addEventListener('click', function() {
+            const message = "Halo langit,ayo kita pacaran";
+            const encodedMessage = encodeURIComponent(message);
+            window.open(`https://wa.me/6285643380287?text=${encodedMessage}`, '_blank');
+        });
+    
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            heart.innerHTML = '❤️';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDuration = Math.random() * 3 + 2 + 's';
+            document.body.appendChild(heart);
+            
+            setTimeout(() => {
+                heart.remove();
+            }, 5000);
+        }
+        
+        
+        setInterval(createHeart, 1000);
+    </script>
+</body>
+</html>
